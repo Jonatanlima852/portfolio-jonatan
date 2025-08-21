@@ -11,7 +11,7 @@ import { useRef } from "react";
 import { cn } from "@/lib/utils";
 
 // Definindo tipos mais específicos
-type ComponentType = React.ElementType<React.HTMLAttributes<HTMLElement> & { [key: string]: any }>;
+type ComponentType = React.ElementType<React.HTMLAttributes<HTMLElement> & { [key: string]: unknown }>;
 
 export function Button({
   borderRadius = "1.75rem",
@@ -30,7 +30,7 @@ export function Button({
   borderClassName?: string;
   duration?: number;
   className?: string;
-  [key: string]: any;
+  [key: string]: unknown;
 }) {
   return (
     <Component
@@ -84,7 +84,7 @@ export const MovingBorder = ({
   duration?: number;
   rx?: string;
   ry?: string;
-  [key: string]: any;
+  [key: string]: unknown;
 }) => {
   const pathRef = useRef<SVGRectElement>(null);
   const progress = useMotionValue<number>(0);

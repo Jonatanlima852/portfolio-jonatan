@@ -219,10 +219,8 @@ export function Globe({ globeConfig, data }: WorldProps) {
       .arcStartLng((d) => (d as { startLng: number }).startLng * 1)
       .arcEndLat((d) => (d as { endLat: number }).endLat * 1)
       .arcEndLng((d) => (d as { endLng: number }).endLng * 1)
-      .arcColor((e: any) => e.color)
-      .arcAltitude((e: any) => {
-        return e.arcAlt * 1;
-      })
+      .arcColor(() => "#ffffff")
+      .arcAltitude(() => 0.1)
       .arcStroke(() => {
         return [0.32, 0.28, 0.3][Math.round(Math.random() * 2)];
       })
@@ -240,7 +238,7 @@ export function Globe({ globeConfig, data }: WorldProps) {
 
     globeRef.current
       .ringsData([])
-      .ringColor((e: any) => (t: number) => e.color(t))
+      .ringColor(() => "#ffffff")
       .ringMaxRadius(defaultProps.maxRings)
       .ringPropagationSpeed(RING_PROPAGATION_SPEED)
       .ringRepeatPeriod(
@@ -267,7 +265,7 @@ export function Globe({ globeConfig, data }: WorldProps) {
     return () => {
       clearInterval(interval);
     };
-  }, [globeData, data.length]);
+  }, [globeData, data.length, _buildData, _buildMaterial]);
 
   useEffect(() => {
     if (!globeRef.current || !globeData) return;
@@ -288,7 +286,7 @@ export function Globe({ globeConfig, data }: WorldProps) {
     return () => {
       clearInterval(interval);
     };
-  }, [globeData, data.length]);
+  }, [globeData, data.length, startAnimation]);
 
   return (
     <>
