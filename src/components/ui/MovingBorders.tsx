@@ -10,6 +10,9 @@ import {
 import { useRef } from "react";
 import { cn } from "@/lib/utils";
 
+// Definindo tipos mais específicos
+type ComponentType = React.ElementType<React.HTMLAttributes<HTMLElement> & { [key: string]: any }>;
+
 export function Button({
   borderRadius = "1.75rem",
   children,
@@ -22,7 +25,7 @@ export function Button({
 }: {
   borderRadius?: string;
   children: React.ReactNode;
-  as?: any;
+  as?: ComponentType;
   containerClassName?: string;
   borderClassName?: string;
   duration?: number;
@@ -83,7 +86,7 @@ export const MovingBorder = ({
   ry?: string;
   [key: string]: any;
 }) => {
-  const pathRef = useRef<any>(null);
+  const pathRef = useRef<SVGRectElement>(null);
   const progress = useMotionValue<number>(0);
 
   useAnimationFrame((time) => {
@@ -96,11 +99,11 @@ export const MovingBorder = ({
 
   const x = useTransform(
     progress,
-    (val) => pathRef.current?.getPointAtLength(val).x
+    (val) => pathRef.current?.getPointAtLength(val)?.x ?? 0
   );
   const y = useTransform(
     progress,
-    (val) => pathRef.current?.getPointAtLength(val).y
+    (val) => pathRef.current?.getPointAtLength(val)?.y ?? 0
   );
 
   const transform = useMotionTemplate`translateX(${x}px) translateY(${y}px) translateX(-50%) translateY(-50%)`;
