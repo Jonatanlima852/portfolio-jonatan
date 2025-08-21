@@ -1,7 +1,7 @@
 export const navItems = [
   { name: "Sobre Mim", link: "#about" },
   { name: "Projetos", link: "#projects" },
-  { name: "Referências", link: "#testimonials" },
+  // { name: "Referências", link: "#testimonials" },
   { name: "Contato", link: "#contact" },
 ];
 
@@ -81,7 +81,7 @@ export const projects = [
   {
     id: 2,
     title: "ECBIESEK - Bots",
-    des: "Bots personalizadospara auxiliar consultores imobiliários nas vendas",
+    des: "Bots personalizadospara auxiliar consultores imobiliários nas vendas.",
     img: "/ecbiesek/ecbiesek1.png",
     iconLists: ["/next.svg", "/tail.svg", "/ts.svg", "/n8n.svg"],
     link: "/ecbisek-bots",
@@ -89,10 +89,26 @@ export const projects = [
   {
     id: 3,
     title: "Aplicativo Harca Engenharia",
-    des: "Um aplicativo para monitorar o progresso de obras, orçamentos e prazos",
+    des: "Um aplicativo para monitorar progresso de obras, orçamentos e prazos.",
     img: "/harca/harca0.png",
     iconLists: ["/re.svg","/ts.svg", "/sql.svg", "/vue.png"],
     link: "/harca-engenharia",
+  },
+  {
+    id: 4,
+    title: "Plataforma Akira Enem",
+    des: "Plataforma de estudo para o Enem, com questões, aulas e simulados.",
+    img: "/akira/sindria2.png",
+    iconLists: ["/next.svg", "/tail.svg", "/ts.svg", "/sql.svg", "/prisma.svg"],
+    link: "https://akiraenem.com/",
+  },
+  {
+    id: 5,
+    title: "Plataforma Atomize",
+    des: "Plataforma de educação gamificada para alunos do ensino fundamental",
+    img: "/atomize.png",
+    iconLists: ["/next.svg", "/tail.svg", "/ts.svg", "/prisma.svg"],
+    link: "https://app.atomize.com.br/",
   },
 ];
 
@@ -165,31 +181,31 @@ export const companies = [
 export const workExperience = [
   {
     id: 1,
-    title: "Frontend Engineer Intern",
-    desc: "Assisted in the development of a web-based platform using React.js, enhancing interactivity.",
+    title: "Desenvolvedor ITA Jr",
+    desc: "Participei por dois anos de diversos projetos, envolvendo frontend e backend, como um portal médico, uma API para conciliação de notas fiscais e um site institucional. Fui gerente de uma equipe de 4 trainees durante o processo de aprendizado.",
     className: "md:col-span-2",
-    thumbnail: "/exp1.svg",
+    thumbnail: "/itajr.jpg",
   },
   {
     id: 2,
-    title: "Mobile App Dev - JSM Tech",
-    desc: "Designed and developed mobile app for both iOS & Android platforms using React Native.",
+    title: "Estagiário do Grupo NC",
+    desc: "Participei de diversos projetos, como: uma API em python para retornar medicamentos do grupo ao receber o EAN de um medicamento concorrente; construção de um pipeline de discovery de peptídeos antimicrobianos, usando algoritmos genéticos e redes neurais; Agente para facilitar acesso a dados de campanhas, demanda, vendas e crescimento.",
     className: "md:col-span-2", // change to md:col-span-2
-    thumbnail: "/exp2.svg",
+    thumbnail: "/gruponc.png",
   },
   {
     id: 3,
-    title: "Freelance App Dev Project",
-    desc: "Led the dev of a mobile app for a client, from initial concept to deployment on app stores.",
+    title: "Desenvolvedor Full Stack - Akira Enem",
+    desc: "Atuei na refatoração do projeto para NextJS e server actions, visando facilitar modificações devido ao tamanho do time e a complexidade do schema. Construí features como resolução de exercícios e simulados, e comecei o aplicativo em React Native.",
     className: "md:col-span-2", // change to md:col-span-2
-    thumbnail: "/exp3.svg",
+    thumbnail: "/akiraenem.svg",
   },
   {
     id: 4,
-    title: "Lead Frontend Developer",
-    desc: "Developed and maintained user-facing features using modern frontend technologies.",
+    title: "Desenvolvedor Full Stack - Atomize",
+    desc: "Atuei no desenvolvimento do frontend com Next, backend com NodeJS, incluindo banco relacional e não relacional. Desenvolvi modo batalha, que utilizava Redis para cache e websockets para comunicação entre jogadores. Tive breve experiência com arquitetura serverless, com AWS Lambda.",
     className: "md:col-span-2",
-    thumbnail: "/exp4.svg",
+    thumbnail: "/atomize.avif",
   },
 ];
 
@@ -197,13 +213,11 @@ export const socialMedia = [
   {
     id: 1,
     img: "/git.svg",
-  },
-  {
-    id: 2,
-    img: "/twit.svg",
+    link: "https://github.com/Jonatanlima852",
   },
   {
     id: 3,
     img: "/link.svg",
+    link: "https://www.linkedin.com/in/jonatan-de-lima-santos-852j/",
   },
 ];
