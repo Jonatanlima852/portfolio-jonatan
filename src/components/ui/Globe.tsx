@@ -116,9 +116,25 @@ export function Globe({ globeConfig, data }: WorldProps) {
   const _buildData = () => {
     const arcs = data;
     let points = [];
+    
     for (let i = 0; i < arcs.length; i++) {
       const arc = arcs[i];
-      const rgb = hexToRgb(arc.color) as { r: number; g: number; b: number };
+      
+      // Validar se as coordenadas são números válidos
+      if (isNaN(arc.startLat) || isNaN(arc.startLng) || 
+          isNaN(arc.endLat) || isNaN(arc.endLng)) {
+        console.warn(`Coordenadas inválidas encontradas no arco ${i}:`, arc);
+        continue; // Pular este arco
+      }
+      
+      const rgb = hexToRgb(arc.color);
+      
+      // Validar se a cor foi convertida corretamente
+      if (!rgb) {
+        console.warn(`Cor inválida encontrada no arco ${i}:`, arc.color);
+        continue; // Pular este arco
+      }
+      
       points.push({
         size: defaultProps.pointSize,
         order: arc.order,
@@ -145,11 +161,23 @@ export function Globe({ globeConfig, data }: WorldProps) {
         ) === i
     );
 
+    // Validar se temos pontos válidos antes de definir o estado
+    if (filteredPoints.length === 0) {
+      console.warn("Nenhum ponto válido encontrado para o globo");
+      return;
+    }
+
     setGlobeData(filteredPoints);
   };
 
   useEffect(() => {
     if (globeRef.current && globeData) {
+      // Validar se temos dados válidos antes de configurar o globo
+      if (globeData.length === 0) {
+        console.warn("Não há dados válidos para configurar o globo");
+        return;
+      }
+
       globeRef.current
         .hexPolygonsData(countries.features)
         .hexPolygonResolution(3)
@@ -167,8 +195,26 @@ export function Globe({ globeConfig, data }: WorldProps) {
   const startAnimation = () => {
     if (!globeRef.current || !globeData) return;
 
+    // Validar se temos dados válidos antes de iniciar a animação
+    if (globeData.length === 0) {
+      console.warn("Não há dados válidos para animar");
+      return;
+    }
+
+    // Filtrar dados válidos para os arcos
+    const validArcs = data.filter(arc => 
+      !isNaN(arc.startLat) && !isNaN(arc.startLng) && 
+      !isNaN(arc.endLat) && !isNaN(arc.endLng) &&
+      hexToRgb(arc.color) !== null
+    );
+
+    if (validArcs.length === 0) {
+      console.warn("Não há arcos válidos para animar");
+      return;
+    }
+
     globeRef.current
-      .arcsData(data)
+      .arcsData(validArcs)
       .arcStartLat((d) => (d as { startLat: number }).startLat * 1)
       .arcStartLng((d) => (d as { startLng: number }).startLng * 1)
       .arcEndLat((d) => (d as { endLat: number }).endLat * 1)
@@ -186,7 +232,7 @@ export function Globe({ globeConfig, data }: WorldProps) {
       .arcDashAnimateTime((e) => defaultProps.arcTime);
 
     globeRef.current
-      .pointsData(data)
+      .pointsData(validArcs)
       .pointColor((e) => (e as { color: string }).color)
       .pointsMerge(true)
       .pointAltitude(0.0)

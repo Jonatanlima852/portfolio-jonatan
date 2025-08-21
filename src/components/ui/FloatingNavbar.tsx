@@ -43,6 +43,22 @@ export const FloatingNav = ({
     }
   });
 
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault();
+    
+    const targetId = href.replace('#', '');
+    const targetElement = document.getElementById(targetId);
+    
+    if (targetElement) {
+      // Usar scrollTo para evitar recálculos de layout
+      const targetPosition = targetElement.offsetTop;
+      window.scrollTo({
+        top: targetPosition,
+        behavior: 'smooth'
+      });
+    }
+  };
+
   return (
     <AnimatePresence mode="wait" >
       <motion.div
@@ -66,24 +82,25 @@ export const FloatingNav = ({
         )}
         style={{
           backdropFilter: "blur(16px) saturate(180%)",
-          backgroundColor: "rgba(255, 255, 255, 0.75)",
+          backgroundColor: "rgba(4, 7, 29, 0.01)",
           borderRadius: "12px",
-          border: "1px solid rgba(255, 255, 255, 0.125)",
+          border: "0.5px solid rgba(255, 255, 255, 0.2)",
         }}
       >
         {navItems.map((navItem: any, idx: number) => (
-          <Link
+          <a
             key={`link=${idx}`}
             href={navItem.link}
+            onClick={(e) => handleNavClick(e, navItem.link)}
             className={cn(
-              "relative items-center flex space-x-1 text-neutral-800 hover:text-neutral-600"
+              "relative items-center flex space-x-1 text-neutral-200 hover:text-neutral-600 cursor-pointer"
             )}
           >
             <span className="block sm:hidden">{navItem.icon}</span>
             {/* add !cursor-pointer */}
             {/* remove hidden sm:block for the mobile responsive */}
-            <span className=" text-sm !cursor-pointer">{navItem.name}</span>
-          </Link>
+            <span className=" text-sm">{navItem.name}</span>
+          </a>
         ))}
         {/* remove this login btn */}
         {/* <button className="border text-sm font-medium relative border-neutral-200 dark:border-white/[0.2] text-black dark:text-white px-4 py-2 rounded-full">

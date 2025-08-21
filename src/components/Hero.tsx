@@ -6,7 +6,7 @@ import { TextGenerateEffect } from "./ui/TextGenerateEffect";
 
 const Hero = () => {
   return (
-    <div className="h-[100vh]">
+    <div className="hero-section h-screen flex flex-col justify-center pt-20 relative">
       {/**
        *  UI: Spotlights
        *  Link: https://ui.aceternity.com/components/spotlight
@@ -35,15 +35,13 @@ const Hero = () => {
         {/* Radial gradient for the container to give a faded look */}
         <div
           // chnage the bg to bg-black-100, so it matches the bg color and will blend in
-          className="absolute pointer-events-none inset-0 flex items-center justify-center dark:bg-black-100
-         bg-white [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)]"
-        />
+          className="absolute pointer-events-none inset-0 flex items-center justify-center bg-[rgb(4,7,29)]"/>
       </div>
 
-      <div className="flex justify-center relative my-20 z-10">
+      <div className="flex justify-center relative z-10 flex-1 flex items-center">
         <div className="max-w-[89vw] md:max-w-2xl lg:max-w-[60vw] flex flex-col items-center justify-center">
           <p className="uppercase tracking-widest text-xs text-center text-blue-100 max-w-80">
-            Dynamic Web Magic with Next.js
+            Portfólio - Jonatan de Lima Santos
           </p>
 
           {/**
@@ -52,17 +50,17 @@ const Hero = () => {
            *  change md:text-6xl, add more responsive code
            */}
           <TextGenerateEffect
-            words="Transforming Concepts into Seamless User Experiences"
+            words="Entregando valor através da tecnologia"
             className="text-center text-[40px] md:text-5xl lg:text-6xl"
           />
 
           <p className="text-center md:tracking-wider mb-4 text-sm md:text-lg lg:text-2xl">
-            Hi! I&apos;m Adrian, a Next.js Developer based in Croatia.
+            Olá, me chamo Jonatan, sou desenvolvedor e estudante de Ciência da Computação.
           </p>
 
           <a href="#about">
             <MagicButton
-              title="Show my work"
+              title="Conheça meu trabalho"
               icon={<FaLocationArrow />}
               position="right"
             />
